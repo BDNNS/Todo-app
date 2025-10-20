@@ -36,7 +36,7 @@ export default function Home() {
                 id="username"
                 type="username"
                 placeholder="naduka"
-                value={username}
+                //value={username}
                 required
                 />
             </div>
