@@ -124,7 +124,7 @@ export default function Signup() {
 
           <div className="text-center text-sm">
             Already have an account?{" "}
-            <a href="/" className="text-primary-500 hover:text-primary-600 font-medium">
+            <a href="/Login" className="text-primary-500 hover:text-primary-600 font-medium">
               Login
             </a>
           </div>

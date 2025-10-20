@@ -7,12 +7,23 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Eye, EyeOff, Mail, User, Lock } from "lucide-react"
+import { login } from "@/lib/api";
+
  
-export default function Home() {
+export default function Login() {
   const [username, setUserName] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowpassword] = useState(false)
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await Login({ username, password});
+      console.log("Login success:", response);
+    } catch (error) {
+      console.error("Login failed:", error);
+    }
+  };
 
 
   return (
