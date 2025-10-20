@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { signup } from "@/lib/api";
+
 
 export default function Signup() {
   const [username, setUserName] = useState('');
@@ -12,6 +14,33 @@ export default function Signup() {
   const [password, setPassword] = useState('');
   const [firstname, setFirstName] = useState('');
   const [lastname, setLastName] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  setMessage('');
+  setError('');
+
+  try {
+    const response = await signup({
+      username,
+      email,
+      password,
+      firstname,
+      lastname,
+    });
+
+    console.log("Signup success:", response);
+        setMessage('Signup successful!');
+
+  } catch (error) {
+    console.error("Signup failed:", error);
+        setError('Signup failed. Please try again.');
+
+  }
+};
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-50 to-primary-100 flex items-center justify-center p-4">
